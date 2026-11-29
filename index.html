@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SocialHub</title>
+<title>SocialHub - Connect With Everyone</title>
 
 <style>
 
@@ -16,30 +16,46 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f4f6;
+    background: #f0f2f5;
     color: #222;
 }
 
 /* HEADER */
 
 header {
-    background: #2424a8;
+    background: linear-gradient(120deg, #1877f2, #7139d8);
     color: white;
-    padding: 18px;
+    padding: 15px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
 }
 
-header h1 {
+.logo {
     font-size: 25px;
+    font-weight: bold;
 }
 
-header span {
-    color: #ffd700;
+.logo span {
+    color: #ffe45c;
+}
+
+.header-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.header-icons button {
+    border: none;
+    background: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
 }
 
 /* SEARCH */
@@ -51,42 +67,85 @@ header span {
 }
 
 .search input {
-    width: 95%;
+    width: 90%;
+    max-width: 500px;
     padding: 12px;
+    border-radius: 25px;
     border: 1px solid #ddd;
-    border-radius: 20px;
 }
 
-/* NAVIGATION */
+/* LAYOUT */
 
-nav {
-    display: flex;
-    justify-content: space-around;
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 600px) 220px;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+/* SIDE MENU */
+
+.sidebar {
     background: white;
-    padding: 13px 3px;
+    padding: 15px;
+    border-radius: 12px;
     position: sticky;
-    top: 62px;
-    z-index: 9;
+    top: 120px;
 }
 
-nav button {
+.sidebar button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
     border: none;
-    background: none;
-    font-size: 14px;
+    background: transparent;
+    text-align: left;
+    font-size: 15px;
     cursor: pointer;
-    padding: 8px 5px;
+    border-radius: 8px;
 }
 
-nav button:hover {
-    color: blue;
+.sidebar button:hover {
+    background: #e8efff;
+    color: #1877f2;
 }
 
-/* MAIN */
+/* MAIN CONTENT */
 
-.container {
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 10px;
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* STORIES */
+
+.stories {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.story {
+    min-width: 75px;
+    height: 110px;
+    border-radius: 12px;
+    background: linear-gradient(140deg, #1877f2, #a64bea);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 12px;
+    padding: 5px;
 }
 
 /* CREATE POST */
@@ -95,39 +154,41 @@ nav button:hover {
     background: white;
     padding: 18px;
     border-radius: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .create-post textarea {
     width: 100%;
+    height: 75px;
     padding: 12px;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: 10px;
     resize: vertical;
-    min-height: 80px;
+    font-family: Arial;
 }
 
-.create-post input[type="file"] {
-    margin: 12px 0;
+.create-post input {
+    margin-top: 12px;
     max-width: 100%;
 }
 
-.post-btn {
-    background: #2424a8;
+.primary-btn {
+    background: #1877f2;
     color: white;
+    padding: 11px 18px;
     border: none;
-    padding: 12px 20px;
     border-radius: 8px;
     cursor: pointer;
+    margin-top: 12px;
 }
 
 /* POSTS */
 
 .post {
     background: white;
-    padding: 18px;
-    margin-bottom: 20px;
+    padding: 17px;
     border-radius: 12px;
+    margin-bottom: 18px;
 }
 
 .post-header {
@@ -138,11 +199,11 @@ nav button:hover {
 }
 
 .avatar {
-    background: #2424a8;
-    color: white;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
+    background: linear-gradient(120deg, #1877f2, #7139d8);
+    color: white;
     display: grid;
     place-items: center;
     font-weight: bold;
@@ -151,24 +212,27 @@ nav button:hover {
 .post img,
 .post video {
     width: 100%;
-    border-radius: 10px;
-    margin-top: 12px;
     max-height: 450px;
     object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
     background: #eee;
 }
 
-.actions {
+.post-actions {
     display: flex;
-    gap: 20px;
+    justify-content: space-around;
+    padding-top: 15px;
     margin-top: 15px;
+    border-top: 1px solid #eee;
 }
 
-.actions button {
-    background: none;
+.post-actions button {
     border: none;
+    background: transparent;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
+    padding: 8px;
 }
 
 .comment-box {
@@ -182,58 +246,72 @@ nav button:hover {
     min-width: 0;
     padding: 10px;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: 20px;
 }
 
 .comment-box button {
-    background: #2424a8;
+    background: #1877f2;
     color: white;
     border: none;
-    padding: 8px;
-    border-radius: 8px;
-}
-
-.comments {
-    margin-top: 12px;
+    padding: 8px 13px;
+    border-radius: 20px;
 }
 
 .comments p {
-    padding: 7px;
-    background: #f1f1f1;
-    margin-top: 5px;
-    border-radius: 6px;
+    background: #f0f2f5;
+    padding: 9px;
+    border-radius: 8px;
+    margin-top: 7px;
     overflow-wrap: anywhere;
 }
 
-/* PAGES */
+/* REELS */
 
-.page {
-    display: none;
+.reel-card {
+    background: #171717;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
 }
 
-.page.active {
-    display: block;
+.reel-card video {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
 }
 
 /* PROFILE */
 
 .profile {
-    text-align: center;
     background: white;
     padding: 30px;
     border-radius: 12px;
+    text-align: center;
 }
 
-.profile-avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: #2424a8;
+.profile-pic {
+    background: linear-gradient(120deg, #1877f2, #7139d8);
     color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: auto auto 15px;
     display: grid;
     place-items: center;
-    margin: auto auto 15px;
-    font-size: 30px;
+    font-size: 35px;
+}
+
+/* RIGHT SIDEBAR */
+
+.friends {
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.friends p {
+    padding: 12px 0;
 }
 
 /* FOOTER */
@@ -244,11 +322,50 @@ footer {
     color: #777;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid #5555dd;
-    outline-offset: 2px;
+/* MOBILE NAVIGATION */
+
+.bottom-nav {
+    display: none;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 850px) {
+
+    .layout {
+        grid-template-columns: minmax(0, 600px);
+        padding: 12px;
+    }
+
+    .left-sidebar,
+    .right-sidebar {
+        display: none;
+    }
+
+    .bottom-nav {
+        display: flex;
+        justify-content: space-around;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 12px 2px;
+        box-shadow: 0 -2px 10px #ddd;
+        z-index: 100;
+    }
+
+    .bottom-nav button {
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .layout {
+        padding-bottom: 75px;
+    }
+
 }
 
 </style>
@@ -259,102 +376,113 @@ textarea:focus-visible {
 <!-- HEADER -->
 
 <header>
-    <h1>Social<span>Hub</span></h1>
-    <div>🌍</div>
+
+    <div class="logo">
+        Social<span>Hub</span>
+    </div>
+
+    <div class="header-icons">
+        <button onclick="showPage('notifications')">🔔</button>
+        <button onclick="showPage('messages')">💬</button>
+        <button onclick="showPage('profile')">👤</button>
+    </div>
+
 </header>
 
 <!-- SEARCH -->
 
 <div class="search">
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="Search SocialHub..."
-    >
+    <input id="searchInput"
+    placeholder="🔍 Search SocialHub...">
 </div>
 
-<!-- NAVIGATION -->
+<!-- MAIN LAYOUT -->
 
-<nav>
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+
+<aside class="sidebar left-sidebar">
+
     <button onclick="showPage('home')">🏠 Home</button>
     <button onclick="showPage('reels')">🎬 Reels</button>
-    <button onclick="showPage('profile')">👤 Profile</button>
-</nav>
+    <button onclick="showPage('friends')">👥 Friends</button>
+    <button onclick="showPage('messages')">💬 Messages</button>
+    <button onclick="showPage('notifications')">🔔 Notifications</button>
+    <button onclick="showPage('profile')">👤 My Profile</button>
 
-<div class="container">
+</aside>
 
-<!-- HOME PAGE -->
+<!-- CENTER -->
+
+<main>
+
+<!-- HOME -->
 
 <section id="home" class="page active">
 
+    <div class="stories">
+
+        <div class="story">➕ Add Story</div>
+        <div class="story">👤 Daniel</div>
+        <div class="story">🌟 Friends</div>
+        <div class="story">🎉 Community</div>
+        <div class="story">❤️ SocialHub</div>
+
+    </div>
+
     <div class="create-post">
 
-        <h3>Create a post ✍️</h3>
+        <h3>What's happening? ✨</h3>
 
         <br>
 
-        <textarea
-            id="postText"
-            placeholder="What's happening?"
-        ></textarea>
+        <textarea id="postText"
+        placeholder="Share something with the world..."></textarea>
 
         <br>
 
-        <input
-            type="file"
-            id="mediaInput"
-            accept="image/*,video/*"
-        >
+        <input type="file" id="mediaInput"
+        accept="image/*,video/*">
 
         <br>
 
-        <button class="post-btn" onclick="createPost()">
-            Publish Post
+        <button class="primary-btn" onclick="createPost()">
+            ➕ Publish Post
         </button>
 
     </div>
 
     <div id="feed">
 
-        <!-- SAMPLE POST -->
-
         <article class="post">
 
             <div class="post-header">
-
                 <div class="avatar">S</div>
-
                 <div>
-                    <b>SocialHub</b>
-                    <p>Official community</p>
+                    <b>SocialHub Official</b>
+                    <p>Welcome to SocialHub 🌍</p>
                 </div>
-
             </div>
 
             <p>
-                Welcome to SocialHub! 🎉
+                Welcome to our community!
 
-                Share your ideas, connect with friends
-                and discover interesting content.
+                Connect with friends, share your ideas,
+                watch videos and discover new things.
             </p>
 
-            <div class="actions">
+            <div class="post-actions">
 
-                <button onclick="likePost(this)">
-                    ❤️ Like <span>0</span>
-                </button>
-
-                <button onclick="focusComment(this)">
-                    💬 Comment
-                </button>
+                <button onclick="likePost(this)">❤️ Like <span>0</span></button>
+                <button onclick="focusComment(this)">💬 Comment</button>
+                <button onclick="sharePost()">↗ Share</button>
 
             </div>
 
             <div class="comment-box">
                 <input placeholder="Write a comment...">
-                <button onclick="addComment(this)">
-                    Send
-                </button>
+                <button onclick="addComment(this)">Send</button>
             </div>
 
             <div class="comments"></div>
@@ -365,88 +493,160 @@ textarea:focus-visible {
 
 </section>
 
-<!-- REELS PAGE -->
+<!-- REELS -->
 
 <section id="reels" class="page">
 
-    <h2>🎬 SocialHub Reels</h2>
+    <h2>🎬 Discover Reels</h2>
 
     <br>
 
-    <p>Discover video posts from the community.</p>
+    <p>Watch videos shared on SocialHub.</p>
 
     <br>
 
     <div id="reelFeed">
-
-        <p>Your video posts will appear here.</p>
-
+        <p>Your videos will appear here.</p>
     </div>
 
 </section>
 
-<!-- PROFILE PAGE -->
+<!-- FRIENDS -->
+
+<section id="friends" class="page">
+
+    <h2>👥 Friends</h2>
+
+    <br>
+
+    <div class="post">
+        <h3>Find your community</h3>
+        <p>Connect with people and make new friends.</p>
+    </div>
+
+</section>
+
+<!-- MESSAGES -->
+
+<section id="messages" class="page">
+
+    <h2>💬 Messages</h2>
+
+    <br>
+
+    <div class="post">
+        <p>You don't have any messages yet.</p>
+    </div>
+
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page">
+
+    <h2>🔔 Notifications</h2>
+
+    <br>
+
+    <div class="post">
+        <p>You're all caught up!</p>
+    </div>
+
+</section>
+
+<!-- PROFILE -->
 
 <section id="profile" class="page">
 
     <div class="profile">
 
-        <div class="profile-avatar">U</div>
+        <div class="profile-pic">D</div>
 
         <h2>My Profile</h2>
 
-        <p>Welcome to your SocialHub profile!</p>
+        <p>Welcome to your SocialHub profile.</p>
 
         <br>
 
         <p>Posts: <span id="postCount">0</span></p>
-
         <p>Followers: 0</p>
-
         <p>Following: 0</p>
 
         <br>
 
-        <button class="post-btn" onclick="showPage('home')">
-            Create a Post
+        <button class="primary-btn"
+        onclick="showPage('home')">
+            Create Post
         </button>
 
     </div>
 
 </section>
 
+</main>
+
+<!-- RIGHT SIDEBAR -->
+
+<aside class="right-sidebar">
+
+    <div class="friends">
+
+        <h3>🌟 Community</h3>
+
+        <p>🌍 Welcome to SocialHub</p>
+        <p>💙 Connect with people</p>
+        <p>🎬 Discover new videos</p>
+        <p>✨ Share your creativity</p>
+
+    </div>
+
+</aside>
+
 </div>
 
-<!-- FOOTER -->
+<!-- MOBILE NAVIGATION -->
+
+<div class="bottom-nav">
+
+    <button onclick="showPage('home')">🏠<br>Home</button>
+    <button onclick="showPage('reels')">🎬<br>Reels</button>
+    <button onclick="showPage('friends')">👥<br>Friends</button>
+    <button onclick="showPage('messages')">💬<br>Messages</button>
+    <button onclick="showPage('profile')">👤<br>Profile</button>
+
+</div>
 
 <footer>
 
-    <p>© 2026 SocialHub</p>
+    <h3>SocialHub 🌍</h3>
 
     <p>Connect. Share. Discover.</p>
 
     <br>
 
     <p>Community Guidelines</p>
+    <p>Be respectful. No bullying, threats or harmful content.</p>
 
-    <p>Please respect others. No bullying,
-    threats or violent content.</p>
+    <br>
+
+    <p>© 2026 SocialHub</p>
 
 </footer>
 
 <script>
 
-// CHANGE PAGES
+// PAGE NAVIGATION
 
-function showPage(pageName) {
+function showPage(name) {
 
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
 
-    document.getElementById(pageName).classList.add("active");
+    document.getElementById(name).classList.add("active");
 
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
+
 }
 
 // CREATE POST
@@ -455,12 +655,10 @@ function createPost() {
 
     const text = document.getElementById("postText").value.trim();
 
-    const fileInput = document.getElementById("mediaInput");
+    const file = document.getElementById("mediaInput").files[0];
 
-    const file = fileInput.files[0];
-
-    if (text === "" && !file) {
-        alert("Please write something or select a media file!");
+    if (!text && !file) {
+        alert("Write something or select a picture/video!");
         return;
     }
 
@@ -502,13 +700,14 @@ function createPost() {
         }
 
         post.appendChild(media);
+
     }
 
     const actions = document.createElement("div");
-    actions.className = "actions";
+    actions.className = "post-actions";
 
     const like = document.createElement("button");
-    like.innerHTML = '❤️ Like <span>0</span>';
+    like.innerHTML = "❤️ Like <span>0</span>";
     like.onclick = function() {
         likePost(like);
     };
@@ -519,13 +718,17 @@ function createPost() {
         focusComment(comment);
     };
 
-    actions.append(like, comment);
+    const share = document.createElement("button");
+    share.textContent = "↗ Share";
+    share.onclick = sharePost;
 
-    const commentBox = document.createElement("div");
-    commentBox.className = "comment-box";
+    actions.append(like, comment, share);
 
-    const commentInput = document.createElement("input");
-    commentInput.placeholder = "Write a comment...";
+    const box = document.createElement("div");
+    box.className = "comment-box";
+
+    const input = document.createElement("input");
+    input.placeholder = "Write a comment...";
 
     const send = document.createElement("button");
     send.textContent = "Send";
@@ -533,49 +736,42 @@ function createPost() {
         addComment(send);
     };
 
-    commentBox.append(commentInput, send);
+    box.append(input, send);
 
     const comments = document.createElement("div");
     comments.className = "comments";
 
-    post.append(actions, commentBox, comments);
+    post.append(actions, box, comments);
 
     document.getElementById("feed").prepend(post);
 
     document.getElementById("postText").value = "";
-    fileInput.value = "";
+    document.getElementById("mediaInput").value = "";
 
-    updatePostCount();
-
+    updateCount();
     updateReels();
 
-    alert("Your post has been published!");
+    alert("Post published successfully!");
+
 }
 
-// LIKE POSTS
+// LIKE
 
 function likePost(button) {
 
     const count = button.querySelector("span");
 
-    if (!count) return;
+    count.textContent = Number(count.textContent) + 1;
 
-    let number = Number(count.textContent);
-
-    number++;
-
-    count.textContent = number;
 }
 
 // COMMENT
 
 function focusComment(button) {
 
-    const post = button.closest(".post");
+    button.closest(".post")
+    .querySelector(".comment-box input").focus();
 
-    const input = post.querySelector(".comment-box input");
-
-    input.focus();
 }
 
 function addComment(button) {
@@ -584,88 +780,109 @@ function addComment(button) {
 
     const input = post.querySelector(".comment-box input");
 
-    const commentText = input.value.trim();
-
-    if (commentText === "") {
+    if (!input.value.trim()) {
         alert("Write a comment first!");
         return;
     }
 
     const comment = document.createElement("p");
 
-    comment.textContent = commentText;
+    comment.textContent = input.value.trim();
 
     post.querySelector(".comments").appendChild(comment);
 
     input.value = "";
+
+}
+
+// SHARE
+
+function sharePost() {
+
+    if (navigator.share) {
+
+        navigator.share({
+            title: "SocialHub",
+            text: "Join me on SocialHub!"
+        });
+
+    } else {
+
+        alert("SocialHub is ready to share!");
+
+    }
+
 }
 
 // POST COUNT
 
-function updatePostCount() {
+function updateCount() {
 
-    const posts = document.querySelectorAll("#feed > .post").length - 1;
+    const count = document.querySelectorAll("#feed > .post").length - 1;
 
-    document.getElementById("postCount").textContent = posts;
+    document.getElementById("postCount").textContent = count;
+
 }
 
-// DISPLAY VIDEO POSTS IN REELS
+// REELS
 
 function updateReels() {
 
-    const reelFeed = document.getElementById("reelFeed");
+    const area = document.getElementById("reelFeed");
 
-    reelFeed.replaceChildren();
+    area.replaceChildren();
 
     const videos = document.querySelectorAll("#feed video");
 
     if (videos.length === 0) {
 
         const message = document.createElement("p");
-        message.textContent = "No videos yet. Upload a video to see it here.";
+        message.textContent = "No videos yet. Upload one from Home.";
 
-        reelFeed.appendChild(message);
+        area.appendChild(message);
 
         return;
+
     }
 
     videos.forEach(video => {
 
-        const reel = document.createElement("div");
-        reel.className = "post";
+        const card = document.createElement("div");
+        card.className = "reel-card";
 
         const copy = document.createElement("video");
 
         copy.src = video.src;
         copy.controls = true;
-        copy.style.width = "100%";
 
-        reel.appendChild(copy);
+        card.appendChild(copy);
 
-        reelFeed.appendChild(reel);
+        area.appendChild(card);
 
     });
 
 }
 
-// SEARCH POSTS
+// SEARCH
 
-document.getElementById("searchInput").addEventListener("input", function() {
+document.getElementById("searchInput")
+.addEventListener("input", function() {
 
     const search = this.value.toLowerCase();
 
-    document.querySelectorAll("#feed > .post").forEach(post => {
+    showPage("home");
 
-        const matches = post.textContent.toLowerCase().includes(search);
+    document.querySelectorAll("#feed .post").forEach(post => {
 
-        post.style.display = matches ? "block" : "none";
+        post.style.display =
+        post.textContent.toLowerCase().includes(search)
+        ? "block" : "none";
 
     });
 
 });
 
-updatePostCount();
-
+updateCount();
 updateReels();
 
 </script>
