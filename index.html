@@ -3,583 +3,393 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>SocialHub - Connect With Everyone</title>
+<title>SocialHub</title>
 
 <style>
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f0f2f5;
-    color: #222;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #222;
 }
-
-/* HEADER */
 
 header {
-    background: linear-gradient(120deg, #1877f2, #7139d8);
-    color: white;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  background: linear-gradient(90deg, #0866ff, #8a2be2);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
+header h1 {
+  margin: 0;
 }
 
-.logo span {
-    color: #ffe45c;
+header input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  width: 35%;
 }
-
-.header-icons {
-    display: flex;
-    gap: 12px;
-}
-
-.header-icons button {
-    border: none;
-    background: white;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-/* SEARCH */
-
-.search {
-    padding: 12px;
-    background: white;
-    text-align: center;
-}
-
-.search input {
-    width: 90%;
-    max-width: 500px;
-    padding: 12px;
-    border-radius: 25px;
-    border: 1px solid #ddd;
-}
-
-/* LAYOUT */
 
 .layout {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 600px) 220px;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 650px) 200px;
+  gap: 20px;
+  max-width: 1150px;
+  margin: 20px auto;
+  padding: 10px;
 }
 
-/* SIDE MENU */
-
-.sidebar {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    position: sticky;
-    top: 120px;
+.sidebar, .rightbar, .card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
 }
 
 .sidebar button {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 8px;
-    border: none;
-    background: transparent;
-    text-align: left;
-    font-size: 15px;
-    cursor: pointer;
-    border-radius: 8px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: #222;
+  padding: 13px;
 }
 
-.sidebar button:hover {
-    background: #e8efff;
-    color: #1877f2;
+button {
+  border: none;
+  padding: 11px;
+  border-radius: 8px;
+  background: #0866ff;
+  color: white;
+  cursor: pointer;
+  margin: 3px;
 }
 
-/* MAIN CONTENT */
-
-.page {
-    display: none;
+button:hover {
+  opacity: 0.85;
 }
 
-.page.active {
-    display: block;
+textarea, input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin: 5px 0;
 }
 
-/* STORIES */
+.post {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
 
-.stories {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    padding: 12px;
-    background: white;
-    border-radius: 12px;
-    margin-bottom: 18px;
+.post img, .post video {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.story-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
 }
 
 .story {
-    min-width: 75px;
-    height: 110px;
-    border-radius: 12px;
-    background: linear-gradient(140deg, #1877f2, #a64bea);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-size: 12px;
-    padding: 5px;
+  min-width: 85px;
+  height: 120px;
+  background: linear-gradient(45deg, #0866ff, #a020f0);
+  color: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
 }
 
-/* CREATE POST */
-
-.create-post {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 18px;
+.section {
+  display: none;
 }
 
-.create-post textarea {
-    width: 100%;
-    height: 75px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    resize: vertical;
-    font-family: Arial;
+.section.active {
+  display: block;
 }
 
-.create-post input {
-    margin-top: 12px;
-    max-width: 100%;
+#loginScreen {
+  max-width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
 }
 
-.primary-btn {
-    background: #1877f2;
-    color: white;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 12px;
+#loginScreen h2 {
+  text-align: center;
+  color: #0866ff;
 }
 
-/* POSTS */
-
-.post {
-    background: white;
-    padding: 17px;
-    border-radius: 12px;
-    margin-bottom: 18px;
+.google {
+  background: #db4437;
+  width: 100%;
 }
 
-.post-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
+.phone {
+  background: #16834a;
+  width: 100%;
 }
 
-.avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(120deg, #1877f2, #7139d8);
-    color: white;
-    display: grid;
-    place-items: center;
-    font-weight: bold;
+#message {
+  overflow-wrap: anywhere;
+  color: #c00;
 }
 
-.post img,
-.post video {
-    width: 100%;
-    max-height: 450px;
-    object-fit: contain;
-    border-radius: 10px;
-    margin-top: 12px;
-    background: #eee;
+#recaptcha-container {
+  margin: 10px 0;
 }
 
-.post-actions {
+.mobile-nav {
+  display: none;
+}
+
+@media(max-width: 800px) {
+  .layout {
+    display: block;
+    margin: 10px;
+  }
+
+  .sidebar, .rightbar {
+    display: none;
+  }
+
+  header input {
+    width: 45%;
+  }
+
+  .mobile-nav {
     display: flex;
     justify-content: space-around;
-    padding-top: 15px;
-    margin-top: 15px;
-    border-top: 1px solid #eee;
-}
-
-.post-actions button {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-size: 14px;
-    padding: 8px;
-}
-
-.comment-box {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.comment-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-}
-
-.comment-box button {
-    background: #1877f2;
-    color: white;
-    border: none;
-    padding: 8px 13px;
-    border-radius: 20px;
-}
-
-.comments p {
-    background: #f0f2f5;
-    padding: 9px;
-    border-radius: 8px;
-    margin-top: 7px;
-    overflow-wrap: anywhere;
-}
-
-/* REELS */
-
-.reel-card {
-    background: #171717;
-    color: white;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-
-.reel-card video {
+    position: fixed;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    max-height: 500px;
-    object-fit: contain;
-}
-
-/* PROFILE */
-
-.profile {
     background: white;
-    padding: 30px;
-    border-radius: 12px;
-    text-align: center;
+    padding: 8px 0;
+    z-index: 10;
+  }
+
+  .mobile-nav button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+
+  main {
+    padding-bottom: 65px;
+  }
 }
-
-.profile-pic {
-    background: linear-gradient(120deg, #1877f2, #7139d8);
-    color: white;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin: auto auto 15px;
-    display: grid;
-    place-items: center;
-    font-size: 35px;
-}
-
-/* RIGHT SIDEBAR */
-
-.friends {
-    background: white;
-    padding: 17px;
-    border-radius: 12px;
-}
-
-.friends p {
-    padding: 12px 0;
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #777;
-}
-
-/* MOBILE NAVIGATION */
-
-.bottom-nav {
-    display: none;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media(max-width: 850px) {
-
-    .layout {
-        grid-template-columns: minmax(0, 600px);
-        padding: 12px;
-    }
-
-    .left-sidebar,
-    .right-sidebar {
-        display: none;
-    }
-
-    .bottom-nav {
-        display: flex;
-        justify-content: space-around;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 12px 2px;
-        box-shadow: 0 -2px 10px #ddd;
-        z-index: 100;
-    }
-
-    .bottom-nav button {
-        border: none;
-        background: transparent;
-        font-size: 12px;
-        cursor: pointer;
-    }
-
-    .layout {
-        padding-bottom: 75px;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<!-- LOGIN SCREEN -->
 
-<header>
+<div id="loginScreen">
 
-    <div class="logo">
-        Social<span>Hub</span>
-    </div>
+<h2>🌍 SocialHub</h2>
+<p style="text-align:center">
+Connect with people. Share your world.
+</p>
 
-    <div class="header-icons">
-        <button onclick="showPage('notifications')">🔔</button>
-        <button onclick="showPage('messages')">💬</button>
-        <button onclick="showPage('profile')">👤</button>
-    </div>
+<h3>Create Account</h3>
 
-</header>
+<input id="username" placeholder="Username">
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
 
-<!-- SEARCH -->
+<button id="registerBtn">Create Account</button>
 
-<div class="search">
-    <input id="searchInput"
-    placeholder="🔍 Search SocialHub...">
+<hr>
+
+<h3>Login</h3>
+
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button id="loginBtn">Login</button>
+
+<hr>
+
+<button class="google" id="googleBtn">
+Continue with Google
+</button>
+
+<h3>Phone Login</h3>
+
+<input id="phoneNumber" placeholder="Phone number e.g. +233XXXXXXXXX">
+
+<button class="phone" id="sendCodeBtn">
+Send Verification Code
+</button>
+
+<input id="smsCode" placeholder="Enter SMS code">
+
+<button id="verifyCodeBtn">Verify Phone</button>
+
+<div id="recaptcha-container"></div>
+
+<p id="message"></p>
+
 </div>
 
-<!-- MAIN LAYOUT -->
+<!-- MAIN WEBSITE -->
+
+<div id="website" style="display:none">
+
+<header>
+  <h1>SocialHub</h1>
+  <input id="search" placeholder="Search SocialHub...">
+  <button id="logoutBtn">Logout</button>
+</header>
 
 <div class="layout">
 
 <!-- LEFT SIDEBAR -->
 
-<aside class="sidebar left-sidebar">
+<aside class="sidebar">
 
-    <button onclick="showPage('home')">🏠 Home</button>
-    <button onclick="showPage('reels')">🎬 Reels</button>
-    <button onclick="showPage('friends')">👥 Friends</button>
-    <button onclick="showPage('messages')">💬 Messages</button>
-    <button onclick="showPage('notifications')">🔔 Notifications</button>
-    <button onclick="showPage('profile')">👤 My Profile</button>
+<h3>Menu</h3>
+
+<button onclick="showSection('home')">🏠 Home</button>
+<button onclick="showSection('reels')">🎬 Reels</button>
+<button onclick="showSection('friends')">👥 Friends</button>
+<button onclick="showSection('messages')">💬 Messages</button>
+<button onclick="showSection('notifications')">🔔 Notifications</button>
+<button onclick="showSection('profile')">👤 Profile</button>
 
 </aside>
 
-<!-- CENTER -->
+<!-- MAIN CONTENT -->
 
 <main>
 
 <!-- HOME -->
 
-<section id="home" class="page active">
+<section id="home" class="section active">
 
-    <div class="stories">
+<h2>Home Feed</h2>
 
-        <div class="story">➕ Add Story</div>
-        <div class="story">👤 Daniel</div>
-        <div class="story">🌟 Friends</div>
-        <div class="story">🎉 Community</div>
-        <div class="story">❤️ SocialHub</div>
+<div class="card">
 
-    </div>
+<h3>Stories</h3>
 
-    <div class="create-post">
+<div class="story-row">
+  <div class="story">Your Story +</div>
+  <div class="story">Friends</div>
+  <div class="story">Explore</div>
+  <div class="story">Moments</div>
+</div>
 
-        <h3>What's happening? ✨</h3>
+</div>
 
-        <br>
+<div class="card">
 
-        <textarea id="postText"
-        placeholder="Share something with the world..."></textarea>
+<h3>Create a Post</h3>
 
-        <br>
+<textarea id="postText"
+placeholder="What's happening?"></textarea>
 
-        <input type="file" id="mediaInput"
-        accept="image/*,video/*">
+<button id="createPostBtn">Publish Post</button>
 
-        <br>
+</div>
 
-        <button class="primary-btn" onclick="createPost()">
-            ➕ Publish Post
-        </button>
+<h3>Recent Posts</h3>
 
-    </div>
+<div id="feed">
 
-    <div id="feed">
+<div class="post">
+  <h3>SocialHub</h3>
+  <p>Welcome to SocialHub! 🎉</p>
+  <p>Connect, share and interact with people.</p>
+  <button disabled>❤️ Like</button>
+  <button disabled>💬 Comment</button>
+</div>
 
-        <article class="post">
-
-            <div class="post-header">
-                <div class="avatar">S</div>
-                <div>
-                    <b>SocialHub Official</b>
-                    <p>Welcome to SocialHub 🌍</p>
-                </div>
-            </div>
-
-            <p>
-                Welcome to our community!
-
-                Connect with friends, share your ideas,
-                watch videos and discover new things.
-            </p>
-
-            <div class="post-actions">
-
-                <button onclick="likePost(this)">❤️ Like <span>0</span></button>
-                <button onclick="focusComment(this)">💬 Comment</button>
-                <button onclick="sharePost()">↗ Share</button>
-
-            </div>
-
-            <div class="comment-box">
-                <input placeholder="Write a comment...">
-                <button onclick="addComment(this)">Send</button>
-            </div>
-
-            <div class="comments"></div>
-
-        </article>
-
-    </div>
+</div>
 
 </section>
 
 <!-- REELS -->
 
-<section id="reels" class="page">
+<section id="reels" class="section">
 
-    <h2>🎬 Discover Reels</h2>
+<h2>🎬 SocialHub Reels</h2>
 
-    <br>
-
-    <p>Watch videos shared on SocialHub.</p>
-
-    <br>
-
-    <div id="reelFeed">
-        <p>Your videos will appear here.</p>
-    </div>
+<div class="card">
+<p>Short videos will appear here.</p>
+<p>We're preparing your Reels experience!</p>
+</div>
 
 </section>
 
 <!-- FRIENDS -->
 
-<section id="friends" class="page">
+<section id="friends" class="section">
 
-    <h2>👥 Friends</h2>
+<h2>👥 Friends</h2>
 
-    <br>
-
-    <div class="post">
-        <h3>Find your community</h3>
-        <p>Connect with people and make new friends.</p>
-    </div>
+<div class="card">
+<p>Your friends will appear here.</p>
+<button>Find Friends</button>
+</div>
 
 </section>
 
 <!-- MESSAGES -->
 
-<section id="messages" class="page">
+<section id="messages" class="section">
 
-    <h2>💬 Messages</h2>
+<h2>💬 Messages</h2>
 
-    <br>
-
-    <div class="post">
-        <p>You don't have any messages yet.</p>
-    </div>
+<div class="card">
+<p>Your conversations will appear here.</p>
+</div>
 
 </section>
 
 <!-- NOTIFICATIONS -->
 
-<section id="notifications" class="page">
+<section id="notifications" class="section">
 
-    <h2>🔔 Notifications</h2>
+<h2>🔔 Notifications</h2>
 
-    <br>
-
-    <div class="post">
-        <p>You're all caught up!</p>
-    </div>
+<div class="card">
+<p>Your notifications will appear here.</p>
+</div>
 
 </section>
 
 <!-- PROFILE -->
 
-<section id="profile" class="page">
+<section id="profile" class="section">
 
-    <div class="profile">
+<h2>👤 My Profile</h2>
 
-        <div class="profile-pic">D</div>
-
-        <h2>My Profile</h2>
-
-        <p>Welcome to your SocialHub profile.</p>
-
-        <br>
-
-        <p>Posts: <span id="postCount">0</span></p>
-        <p>Followers: 0</p>
-        <p>Following: 0</p>
-
-        <br>
-
-        <button class="primary-btn"
-        onclick="showPage('home')">
-            Create Post
-        </button>
-
-    </div>
+<div class="card">
+<h3 id="profileName">SocialHub User</h3>
+<p id="profileEmail"></p>
+<p>Welcome to your SocialHub profile.</p>
+</div>
 
 </section>
 
@@ -587,304 +397,312 @@ footer {
 
 <!-- RIGHT SIDEBAR -->
 
-<aside class="right-sidebar">
+<aside class="rightbar">
 
-    <div class="friends">
+<h3>Explore</h3>
 
-        <h3>🌟 Community</h3>
+<p>🌍 Discover people</p>
+<p>⭐ Popular posts</p>
+<p>🎥 Trending videos</p>
 
-        <p>🌍 Welcome to SocialHub</p>
-        <p>💙 Connect with people</p>
-        <p>🎬 Discover new videos</p>
-        <p>✨ Share your creativity</p>
+<hr>
 
-    </div>
+<p>Welcome to SocialHub!</p>
 
 </aside>
 
 </div>
 
-<!-- MOBILE NAVIGATION -->
-
-<div class="bottom-nav">
-
-    <button onclick="showPage('home')">🏠<br>Home</button>
-    <button onclick="showPage('reels')">🎬<br>Reels</button>
-    <button onclick="showPage('friends')">👥<br>Friends</button>
-    <button onclick="showPage('messages')">💬<br>Messages</button>
-    <button onclick="showPage('profile')">👤<br>Profile</button>
+<div class="mobile-nav">
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('reels')">Reels</button>
+<button onclick="showSection('friends')">Friends</button>
+<button onclick="showSection('messages')">Messages</button>
+<button onclick="showSection('profile')">Profile</button>
+</div>
 
 </div>
 
-<footer>
+<script type="module">
 
-    <h3>SocialHub 🌍</h3>
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-    <p>Connect. Share. Discover.</p>
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithPopup,
+RecaptchaVerifier,
+signInWithPhoneNumber,
+onAuthStateChanged,
+signOut,
+updateProfile
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    <br>
+const firebaseConfig = {
+  apiKey: "AIzaSyB8thkiZunpAGbeV5eR17eeLCIsQrErtSI",
+  authDomain: "socialhub-30d07.firebaseapp.com",
+  projectId: "socialhub-30d07",
+  storageBucket: "socialhub-30d07.firebasestorage.app",
+  messagingSenderId: "602239546646",
+  appId: "1:602239546646:web:bceef62ff327d8d1944c37",
+  measurementId: "G-LGWGS8T5S4"
+};
 
-    <p>Community Guidelines</p>
-    <p>Be respectful. No bullying, threats or harmful content.</p>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-    <br>
+const message = document.getElementById("message");
 
-    <p>© 2026 SocialHub</p>
+function say(text) {
+  message.textContent = text;
+}
 
-</footer>
+// REGISTER
 
-<script>
+document.getElementById("registerBtn").onclick =
+async () => {
+  try {
+    const username =
+      document.getElementById("username").value.trim();
 
-// PAGE NAVIGATION
+    const email =
+      document.getElementById("email").value.trim();
 
-function showPage(name) {
+    const password =
+      document.getElementById("password").value;
 
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
+    if (!username || !email || !password) {
+      say("Please fill in all fields.");
+      return;
+    }
+
+    if (password.length < 6) {
+      say("Password must have at least 6 characters.");
+      return;
+    }
+
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: username
     });
 
-    document.getElementById(name).classList.add("active");
+    say("Account created!");
 
-    window.scrollTo(0,0);
+  } catch(error) {
+    say(error.message);
+  }
+};
 
-}
+// EMAIL LOGIN
 
-// CREATE POST
+document.getElementById("loginBtn").onclick =
+async () => {
+  try {
+    const email =
+      document.getElementById("loginEmail").value.trim();
 
-function createPost() {
+    const password =
+      document.getElementById("loginPassword").value;
 
-    const text = document.getElementById("postText").value.trim();
+    await signInWithEmailAndPassword(auth, email, password);
 
-    const file = document.getElementById("mediaInput").files[0];
+    say("Login successful!");
 
-    if (!text && !file) {
-        alert("Write something or select a picture/video!");
-        return;
+  } catch(error) {
+    say(error.message);
+  }
+};
+
+// GOOGLE LOGIN
+
+document.getElementById("googleBtn").onclick =
+async () => {
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+
+    say("Google login successful!");
+
+  } catch(error) {
+    say(error.message);
+  }
+};
+
+// PHONE LOGIN
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+document.getElementById("sendCodeBtn").onclick =
+async () => {
+  try {
+    const phone =
+      document.getElementById("phoneNumber").value.trim();
+
+    if (!phone.startsWith("+")) {
+      say("Include your country code, for example +233.");
+      return;
     }
 
-    if (file && !["image/", "video/"].some(type => file.type.startsWith(type))) {
-        alert("Please select an image or video.");
-        return;
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        "recaptcha-container",
+        {}
+      );
+
+      await recaptchaVerifier.render();
     }
 
-    const post = document.createElement("article");
-    post.className = "post";
+    confirmationResult = await signInWithPhoneNumber(
+      auth, phone, recaptchaVerifier
+    );
 
-    const header = document.createElement("div");
-    header.className = "post-header";
+    say("Verification code sent!");
 
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = "U";
+  } catch(error) {
+    say(error.message);
 
-    const username = document.createElement("b");
-    username.textContent = "You";
+    if (recaptchaVerifier) {
+      await recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
+};
 
-    header.append(avatar, username);
+// VERIFY PHONE
 
-    const content = document.createElement("p");
-    content.textContent = text;
-
-    post.append(header, content);
-
-    if (file) {
-
-        const media = document.createElement(
-            file.type.startsWith("video/") ? "video" : "img"
-        );
-
-        media.src = URL.createObjectURL(file);
-
-        if (media.tagName === "VIDEO") {
-            media.controls = true;
-        }
-
-        post.appendChild(media);
-
+document.getElementById("verifyCodeBtn").onclick =
+async () => {
+  try {
+    if (!confirmationResult) {
+      say("Request a verification code first.");
+      return;
     }
 
-    const actions = document.createElement("div");
-    actions.className = "post-actions";
+    const code =
+      document.getElementById("smsCode").value.trim();
 
-    const like = document.createElement("button");
-    like.innerHTML = "❤️ Like <span>0</span>";
-    like.onclick = function() {
-        likePost(like);
-    };
+    await confirmationResult.confirm(code);
 
-    const comment = document.createElement("button");
-    comment.textContent = "💬 Comment";
-    comment.onclick = function() {
-        focusComment(comment);
-    };
+    say("Phone verified!");
 
-    const share = document.createElement("button");
-    share.textContent = "↗ Share";
-    share.onclick = sharePost;
+  } catch(error) {
+    say(error.message);
+  }
+};
 
-    actions.append(like, comment, share);
+// LOGOUT
 
-    const box = document.createElement("div");
-    box.className = "comment-box";
+document.getElementById("logoutBtn").onclick =
+async () => {
+  await signOut(auth);
+};
 
-    const input = document.createElement("input");
-    input.placeholder = "Write a comment...";
+// SHOW WEBSITE AFTER LOGIN
 
-    const send = document.createElement("button");
-    send.textContent = "Send";
-    send.onclick = function() {
-        addComment(send);
-    };
+onAuthStateChanged(auth, user => {
 
-    box.append(input, send);
+  if (user) {
 
-    const comments = document.createElement("div");
-    comments.className = "comments";
+    document.getElementById("loginScreen").style.display = "none";
 
-    post.append(actions, box, comments);
+    document.getElementById("website").style.display = "block";
 
-    document.getElementById("feed").prepend(post);
+    document.getElementById("profileName").textContent =
+      user.displayName || "SocialHub User";
 
-    document.getElementById("postText").value = "";
-    document.getElementById("mediaInput").value = "";
+    document.getElementById("profileEmail").textContent =
+      user.email || user.phoneNumber || "";
 
-    updateCount();
-    updateReels();
+  } else {
 
-    alert("Post published successfully!");
+    document.getElementById("loginScreen").style.display = "block";
 
-}
+    document.getElementById("website").style.display = "none";
 
-// LIKE
-
-function likePost(button) {
-
-    const count = button.querySelector("span");
-
-    count.textContent = Number(count.textContent) + 1;
-
-}
-
-// COMMENT
-
-function focusComment(button) {
-
-    button.closest(".post")
-    .querySelector(".comment-box input").focus();
-
-}
-
-function addComment(button) {
-
-    const post = button.closest(".post");
-
-    const input = post.querySelector(".comment-box input");
-
-    if (!input.value.trim()) {
-        alert("Write a comment first!");
-        return;
-    }
-
-    const comment = document.createElement("p");
-
-    comment.textContent = input.value.trim();
-
-    post.querySelector(".comments").appendChild(comment);
-
-    input.value = "";
-
-}
-
-// SHARE
-
-function sharePost() {
-
-    if (navigator.share) {
-
-        navigator.share({
-            title: "SocialHub",
-            text: "Join me on SocialHub!"
-        });
-
-    } else {
-
-        alert("SocialHub is ready to share!");
-
-    }
-
-}
-
-// POST COUNT
-
-function updateCount() {
-
-    const count = document.querySelectorAll("#feed > .post").length - 1;
-
-    document.getElementById("postCount").textContent = count;
-
-}
-
-// REELS
-
-function updateReels() {
-
-    const area = document.getElementById("reelFeed");
-
-    area.replaceChildren();
-
-    const videos = document.querySelectorAll("#feed video");
-
-    if (videos.length === 0) {
-
-        const message = document.createElement("p");
-        message.textContent = "No videos yet. Upload one from Home.";
-
-        area.appendChild(message);
-
-        return;
-
-    }
-
-    videos.forEach(video => {
-
-        const card = document.createElement("div");
-        card.className = "reel-card";
-
-        const copy = document.createElement("video");
-
-        copy.src = video.src;
-        copy.controls = true;
-
-        card.appendChild(copy);
-
-        area.appendChild(card);
-
-    });
-
-}
-
-// SEARCH
-
-document.getElementById("searchInput")
-.addEventListener("input", function() {
-
-    const search = this.value.toLowerCase();
-
-    showPage("home");
-
-    document.querySelectorAll("#feed .post").forEach(post => {
-
-        post.style.display =
-        post.textContent.toLowerCase().includes(search)
-        ? "block" : "none";
-
-    });
+  }
 
 });
 
-updateCount();
-updateReels();
+// CREATE POSTS (TEMPORARY BROWSER FEED)
 
+document.getElementById("createPostBtn").onclick = () => {
+
+  const text =
+    document.getElementById("postText").value.trim();
+
+  if (!text) {
+    alert("Write something first!");
+    return;
+  }
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const title = document.createElement("h3");
+  title.textContent = auth.currentUser.displayName || "SocialHub User";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+
+  const likeButton = document.createElement("button");
+  likeButton.textContent = "❤️ Like";
+
+  let likes = 0;
+
+  likeButton.onclick = () => {
+    likes++;
+    likeButton.textContent = "❤️ Like " + likes;
+  };
+
+  const commentInput = document.createElement("input");
+  commentInput.placeholder = "Write a comment";
+
+  const commentButton = document.createElement("button");
+  commentButton.textContent = "Comment";
+
+  const comments = document.createElement("div");
+
+  commentButton.onclick = () => {
+    const value = commentInput.value.trim();
+
+    if (value) {
+      const comment = document.createElement("p");
+      comment.textContent = value;
+      comments.appendChild(comment);
+      commentInput.value = "";
+    }
+  };
+
+  post.append(title, paragraph, likeButton,
+              commentInput, commentButton, comments);
+
+  document.getElementById("feed").prepend(post);
+
+  document.getElementById("postText").value = "";
+
+};
+
+</script>
+
+<script>
+function showSection(id) {
+
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+}
 </script>
 
 </body>
