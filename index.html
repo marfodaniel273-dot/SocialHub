@@ -696,8 +696,87 @@ document.getElementById("previewMediaBtn").onclick = () => {
     media.style.objectFit = "contain";
     media.style.marginTop = "10px";
 
-    preview.appendChild(media);
+    preview.appendChild(media)
+    <textarea id="mediaCaption"
+placeholder="Write a caption..."></textarea>
+
+<button id="publishMediaBtn">
+🚀 Publish Media
+</button>
   }
+  };
+  // PUBLISH MEDIA
+
+document.getElementById("publishMediaBtn").onclick = () => {
+
+  const files = document.getElementById("mediaInput").files;
+  const caption = document.getElementById("mediaCaption").value.trim();
+  const feed = document.getElementById("feed");
+
+  if (files.length === 0) {
+    alert("Please select a picture or video.");
+    return;
+  }
+
+  for (const file of files) {
+
+    if (!file.type.startsWith("image/") &&
+        !file.type.startsWith("video/")) continue;
+
+    const post = document.createElement("div");
+    post.className = "post";
+
+    const name = document.createElement("h3");
+    name.textContent = auth.currentUser.displayName || "SocialHub User";
+
+    const text = document.createElement("p");
+    text.textContent = caption;
+
+    const media = document.createElement(
+      file.type.startsWith("image/") ? "img" : "video"
+    );
+
+    media.src = URL.createObjectURL(file);
+    media.style.width = "100%";
+    media.controls = file.type.startsWith("video/");
+
+    const like = document.createElement("button");
+    like.textContent = "❤️ Like 0";
+
+    let likes = 0;
+
+    like.onclick = () => {
+      likes++;
+      like.textContent = "❤️ Like " + likes;
+    };
+
+    const comment = document.createElement("input");
+    comment.placeholder = "Write a comment...";
+
+    const commentBtn = document.createElement("button");
+    commentBtn.textContent = "Comment";
+
+    const comments = document.createElement("div");
+
+    commentBtn.onclick = () => {
+      if (!comment.value.trim()) return;
+
+      const p = document.createElement("p");
+      p.textContent = comment.value;
+      comments.appendChild(p);
+      comment.value = "";
+    };
+
+    post.append(name, text, media, like,
+                comment, commentBtn, comments);
+
+    feed.prepend(post);
+  }
+
+  document.getElementById("mediaCaption").value = "";
+  document.getElementById("mediaInput").value = "";
+
+  alert("Your media has been published!");
 };
 </script>
 
