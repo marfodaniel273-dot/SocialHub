@@ -305,6 +305,22 @@ Send Verification Code
 <textarea id="postText" placeholder="Share something with the world..."></textarea>
 <button id="createPostBtn">➕ Publish Post</button>
 </div>
+  <div class="card">
+  <h3>📸 Upload Pictures & Videos</h3>
+
+  <input
+    type="file"
+    id="mediaInput"
+    accept="image/*,video/*"
+    multiple
+  >
+
+  <div id="mediaPreview"></div>
+
+  <button id="previewMediaBtn">
+    Preview Media
+  </button>
+</div>
 
 <h3>📰 News Feed</h3>
 
@@ -642,6 +658,47 @@ section.classList.remove("active");
 
 document.getElementById(id).classList.add("active");
 }
+  // SOCIALHUB MEDIA PREVIEW
+
+document.getElementById("previewMediaBtn").onclick = () => {
+
+  const files = document.getElementById("mediaInput").files;
+  const preview = document.getElementById("mediaPreview");
+
+  preview.innerHTML = "";
+
+  if (files.length === 0) {
+    alert("Please select a picture or video.");
+    return;
+  }
+
+  for (const file of files) {
+
+    const url = URL.createObjectURL(file);
+
+    let media;
+
+    if (file.type.startsWith("image/")) {
+      media = document.createElement("img");
+      media.src = url;
+    }
+    else if (file.type.startsWith("video/")) {
+      media = document.createElement("video");
+      media.src = url;
+      media.controls = true;
+    }
+    else {
+      continue;
+    }
+
+    media.style.width = "100%";
+    media.style.maxHeight = "350px";
+    media.style.objectFit = "contain";
+    media.style.marginTop = "10px";
+
+    preview.appendChild(media);
+  }
+};
 </script>
 
 </body>
