@@ -119,7 +119,9 @@ textarea, input {
   width: 100%;
   border-radius: 12px;
   max-height: 400px;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
+  margin: 10px 0;
 }
 
 .section {
@@ -209,11 +211,12 @@ textarea, input {
 
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN SCREEN -->
 
 <div id="loginScreen">
 
 <h2>🌍 SocialHub</h2>
+
 <p style="text-align:center">
 Connect with people. Share your world.
 </p>
@@ -243,7 +246,7 @@ Continue with Google
 
 <h3>Phone Login</h3>
 
-<input id="phoneNumber" placeholder="+233XXXXXXXXX">
+<input id="phoneNumber" type="tel" placeholder="+233XXXXXXXXX">
 
 <button class="phone" id="sendCodeBtn">
 Send Verification Code
@@ -251,7 +254,7 @@ Send Verification Code
 
 <div id="recaptcha-container"></div>
 
-<input id="smsCode" placeholder="Enter SMS code">
+<input id="smsCode" inputmode="numeric" placeholder="Enter SMS code">
 
 <button id="verifyCodeBtn">Verify Phone</button>
 
@@ -259,7 +262,7 @@ Send Verification Code
 
 </div>
 
-<!-- WEBSITE -->
+<!-- MAIN WEBSITE -->
 
 <div id="website" style="display:none">
 
@@ -272,13 +275,16 @@ Send Verification Code
 <div class="layout">
 
 <aside class="sidebar">
+
 <h3>Menu</h3>
+
 <button onclick="showSection('home')">🏠 Home</button>
 <button onclick="showSection('reels')">🎬 Reels</button>
 <button onclick="showSection('friends')">👥 Friends</button>
 <button onclick="showSection('messages')">💬 Messages</button>
 <button onclick="showSection('notifications')">🔔 Notifications</button>
 <button onclick="showSection('profile')">👤 Profile</button>
+
 </aside>
 
 <main>
@@ -290,7 +296,9 @@ Send Verification Code
 <h2>Welcome to SocialHub 👋</h2>
 
 <div class="card">
+
 <h3>📸 Stories</h3>
+
 <div class="story-row">
 <div class="story">+ Your Story</div>
 <div class="story">Friends</div>
@@ -298,38 +306,53 @@ Send Verification Code
 <div class="story">Moments</div>
 <div class="story">Community</div>
 </div>
+
 </div>
 
 <div class="card">
+
 <h3>What's happening?</h3>
-<textarea id="postText" placeholder="Share something with the world..."></textarea>
+
+<textarea id="postText"
+placeholder="Share something with the world..."></textarea>
+
 <button id="createPostBtn">➕ Publish Post</button>
+
 </div>
-  <div class="card">
-  <h3>📸 Upload Pictures & Videos</h3>
 
-  <input
-    type="file"
-    id="mediaInput"
-    accept="image/*,video/*"
-    multiple
-  >
+<div class="card">
 
-  <div id="mediaPreview"></div>
+<h3>📸 Upload Pictures & Videos</h3>
 
-  <button id="previewMediaBtn">
-    Preview Media
-  </button>
+<input type="file" id="mediaInput"
+accept="image/*,video/*" multiple>
+
+<textarea id="mediaCaption"
+placeholder="Write a caption..."></textarea>
+
+<div id="mediaPreview"></div>
+
+<button id="previewMediaBtn">Preview Media</button>
+
+<button id="publishMediaBtn">🚀 Publish Media</button>
+
+<p><small>
+Media posts currently appear only in this browser session.
+They are not yet shared with other members.
+</small></p>
+
 </div>
 
 <h3>📰 News Feed</h3>
 
 <div id="feed">
+
 <div class="post">
 <h3>🌍 SocialHub</h3>
 <p>Welcome to SocialHub! 🎉</p>
 <p>Connect, share and interact with people.</p>
 </div>
+
 </div>
 
 </section>
@@ -404,12 +427,17 @@ Send Verification Code
 </main>
 
 <aside class="rightbar">
+
 <h3>Explore</h3>
+
 <p>🌍 Discover People</p>
 <p>⭐ Popular Posts</p>
 <p>🎥 Trending Videos</p>
+
 <hr>
+
 <p>Welcome to SocialHub!</p>
+
 </aside>
 
 </div>
@@ -423,6 +451,8 @@ Send Verification Code
 </div>
 
 </div>
+
+<!-- FIREBASE AUTHENTICATION -->
 
 <script type="module">
 
@@ -462,14 +492,21 @@ function say(text) {
 message.textContent = text;
 }
 
-// REGISTER
+// CREATE ACCOUNT
 
 document.getElementById("registerBtn").onclick =
 async () => {
+
 try {
-const username = document.getElementById("username").value.trim();
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
+
+const username =
+document.getElementById("username").value.trim();
+
+const email =
+document.getElementById("email").value.trim();
+
+const password =
+document.getElementById("password").value;
 
 if (!username || !email || !password) {
 say("Please fill in all fields.");
@@ -481,44 +518,61 @@ say("Password must contain at least 6 characters.");
 return;
 }
 
-const result = await createUserWithEmailAndPassword(auth,email,password);
+const result = await createUserWithEmailAndPassword(
+auth, email, password
+);
 
-await updateProfile(result.user,{displayName:username});
+await updateProfile(result.user, {
+displayName: username
+});
 
 say("Account created!");
 
 } catch(error) {
 say(error.message);
 }
+
 };
 
 // EMAIL LOGIN
 
 document.getElementById("loginBtn").onclick =
 async () => {
+
 try {
+
 await signInWithEmailAndPassword(
 auth,
 document.getElementById("loginEmail").value.trim(),
 document.getElementById("loginPassword").value
 );
+
 say("Login successful!");
+
 } catch(error) {
 say(error.message);
 }
+
 };
 
 // GOOGLE LOGIN
 
 document.getElementById("googleBtn").onclick =
 async () => {
+
 try {
-const provider = new GoogleAuthProvider();
-await signInWithPopup(auth,provider);
+
+await signInWithPopup(
+auth,
+new GoogleAuthProvider()
+);
+
 say("Google login successful!");
+
 } catch(error) {
 say(error.message);
 }
+
 };
 
 // PHONE LOGIN
@@ -528,8 +582,11 @@ let recaptchaVerifier = null;
 
 document.getElementById("sendCodeBtn").onclick =
 async () => {
+
 try {
-const phone = document.getElementById("phoneNumber").value.trim();
+
+const phone =
+document.getElementById("phoneNumber").value.trim();
 
 if (!phone.startsWith("+")) {
 say("Use your country code, for example +233.");
@@ -537,41 +594,50 @@ return;
 }
 
 if (!recaptchaVerifier) {
+
 recaptchaVerifier = new RecaptchaVerifier(
 auth,
 "recaptcha-container",
 {}
 );
+
 await recaptchaVerifier.render();
+
 }
 
 confirmationResult = await signInWithPhoneNumber(
-auth,phone,recaptchaVerifier
+auth, phone, recaptchaVerifier
 );
 
 say("Verification code sent!");
 
 } catch(error) {
+
 say(error.message);
 
-if(recaptchaVerifier) {
+if (recaptchaVerifier) {
 await recaptchaVerifier.clear();
 recaptchaVerifier = null;
 }
+
 }
+
 };
 
 // VERIFY PHONE
 
 document.getElementById("verifyCodeBtn").onclick =
 async () => {
+
 try {
-if(!confirmationResult) {
+
+if (!confirmationResult) {
 say("Request a code first.");
 return;
 }
 
-const code = document.getElementById("smsCode").value.trim();
+const code =
+document.getElementById("smsCode").value.trim();
 
 await confirmationResult.confirm(code);
 
@@ -580,18 +646,25 @@ say("Phone verified!");
 } catch(error) {
 say(error.message);
 }
+
 };
 
 // LOGOUT
 
 document.getElementById("logoutBtn").onclick =
 async () => {
+
+try {
 await signOut(auth);
+} catch(error) {
+say(error.message);
+}
+
 };
 
 // AUTHENTICATION STATE
 
-onAuthStateChanged(auth,user => {
+onAuthStateChanged(auth, user => {
 
 document.getElementById("loginScreen").style.display =
 user ? "none" : "block";
@@ -599,24 +672,32 @@ user ? "none" : "block";
 document.getElementById("website").style.display =
 user ? "block" : "none";
 
-if(user) {
+if (user) {
+
 document.getElementById("profileName").textContent =
 user.displayName || "SocialHub User";
 
 document.getElementById("profileEmail").textContent =
 user.email || user.phoneNumber || "";
+
 }
 
 });
 
-// CREATE POSTS
+// CREATE TEXT POSTS
 
 document.getElementById("createPostBtn").onclick = () => {
 
-const text = document.getElementById("postText").value.trim();
+const text =
+document.getElementById("postText").value.trim();
 
-if(!text) {
+if (!text) {
 alert("Write something first!");
+return;
+}
+
+if (!auth.currentUser) {
+alert("Please log in first.");
 return;
 }
 
@@ -624,14 +705,15 @@ const post = document.createElement("div");
 post.className = "post";
 
 const title = document.createElement("h3");
+
 title.textContent =
-auth.currentUser?.displayName || "SocialHub User";
+auth.currentUser.displayName || "SocialHub User";
 
 const paragraph = document.createElement("p");
 paragraph.textContent = text;
 
 const like = document.createElement("button");
-like.textContent = "❤️ Like";
+like.textContent = "❤️ Like 0";
 
 let likes = 0;
 
@@ -640,7 +722,7 @@ likes++;
 like.textContent = "❤️ Like " + likes;
 };
 
-post.append(title,paragraph,like);
+post.append(title, paragraph, like);
 
 document.getElementById("feed").prepend(post);
 
@@ -648,136 +730,174 @@ document.getElementById("postText").value = "";
 
 };
 
+// MEDIA PREVIEW
+
+const mediaInput =
+document.getElementById("mediaInput");
+
+const mediaPreview =
+document.getElementById("mediaPreview");
+
+document.getElementById("previewMediaBtn").onclick = () => {
+
+mediaPreview.innerHTML = "";
+
+const files = mediaInput.files;
+
+if (!files.length) {
+alert("Select a picture or video first.");
+return;
+}
+
+for (const file of files) {
+
+if (!file.type.startsWith("image/") &&
+!file.type.startsWith("video/")) continue;
+
+const media = document.createElement(
+file.type.startsWith("image/") ? "img" : "video"
+);
+
+media.src = URL.createObjectURL(file);
+
+if (file.type.startsWith("video/")) {
+media.controls = true;
+}
+
+mediaPreview.appendChild(media);
+
+}
+
+};
+
+// PUBLISH MEDIA
+
+document.getElementById("publishMediaBtn").onclick = () => {
+
+const files = mediaInput.files;
+
+const caption =
+document.getElementById("mediaCaption").value.trim();
+
+if (!auth.currentUser) {
+alert("Please log in first.");
+return;
+}
+
+if (!files.length) {
+alert("Select a picture or video first.");
+return;
+}
+
+let published = 0;
+
+for (const file of files) {
+
+if (!file.type.startsWith("image/") &&
+!file.type.startsWith("video/")) continue;
+
+const post = document.createElement("div");
+post.className = "post";
+
+const name = document.createElement("h3");
+
+name.textContent =
+auth.currentUser.displayName || "SocialHub User";
+
+const text = document.createElement("p");
+text.textContent = caption;
+
+const media = document.createElement(
+file.type.startsWith("image/") ? "img" : "video"
+);
+
+media.src = URL.createObjectURL(file);
+
+if (file.type.startsWith("video/")) {
+media.controls = true;
+media.playsInline = true;
+}
+
+const like = document.createElement("button");
+like.textContent = "❤️ Like 0";
+
+let likes = 0;
+
+like.onclick = () => {
+likes++;
+like.textContent = "❤️ Like " + likes;
+};
+
+const commentInput = document.createElement("input");
+commentInput.placeholder = "Write a comment...";
+
+const commentButton = document.createElement("button");
+commentButton.textContent = "Comment";
+
+const comments = document.createElement("div");
+
+commentButton.onclick = () => {
+
+const value = commentInput.value.trim();
+
+if (!value) return;
+
+const comment = document.createElement("p");
+comment.textContent = value;
+
+comments.appendChild(comment);
+
+commentInput.value = "";
+
+};
+
+post.append(
+name,
+text,
+media,
+like,
+commentInput,
+commentButton,
+comments
+);
+
+document.getElementById("feed").prepend(post);
+
+published++;
+
+}
+
+if (published === 0) {
+alert("Please choose valid image or video files.");
+return;
+}
+
+mediaInput.value = "";
+document.getElementById("mediaCaption").value = "";
+mediaPreview.innerHTML = "";
+
+alert("Media published in this browser!");
+
+};
+
 </script>
 
 <script>
+
 function showSection(id) {
+
 document.querySelectorAll(".section").forEach(section => {
 section.classList.remove("active");
 });
 
-document.getElementById(id).classList.add("active");
+const selected = document.getElementById(id);
+
+if (selected) {
+selected.classList.add("active");
 }
-  // SOCIALHUB MEDIA PREVIEW
 
-document.getElementById("previewMediaBtn").onclick = () => {
+}
 
-  const files = document.getElementById("mediaInput").files;
-  const preview = document.getElementById("mediaPreview");
-
-  preview.innerHTML = "";
-
-  if (files.length === 0) {
-    alert("Please select a picture or video.");
-    return;
-  }
-
-  for (const file of files) {
-
-    const url = URL.createObjectURL(file);
-
-    let media;
-
-    if (file.type.startsWith("image/")) {
-      media = document.createElement("img");
-      media.src = url;
-    }
-    else if (file.type.startsWith("video/")) {
-      media = document.createElement("video");
-      media.src = url;
-      media.controls = true;
-    }
-    else {
-      continue;
-    }
-
-    media.style.width = "100%";
-    media.style.maxHeight = "350px";
-    media.style.objectFit = "contain";
-    media.style.marginTop = "10px";
-
-    preview.appendChild(media)
-    <textarea id="mediaCaption"
-placeholder="Write a caption..."></textarea>
-
-<button id="publishMediaBtn">
-🚀 Publish Media
-</button>
-  }
-  };
-  // PUBLISH MEDIA
-
-document.getElementById("publishMediaBtn").onclick = () => {
-
-  const files = document.getElementById("mediaInput").files;
-  const caption = document.getElementById("mediaCaption").value.trim();
-  const feed = document.getElementById("feed");
-
-  if (files.length === 0) {
-    alert("Please select a picture or video.");
-    return;
-  }
-
-  for (const file of files) {
-
-    if (!file.type.startsWith("image/") &&
-        !file.type.startsWith("video/")) continue;
-
-    const post = document.createElement("div");
-    post.className = "post";
-
-    const name = document.createElement("h3");
-    name.textContent = auth.currentUser.displayName || "SocialHub User";
-
-    const text = document.createElement("p");
-    text.textContent = caption;
-
-    const media = document.createElement(
-      file.type.startsWith("image/") ? "img" : "video"
-    );
-
-    media.src = URL.createObjectURL(file);
-    media.style.width = "100%";
-    media.controls = file.type.startsWith("video/");
-
-    const like = document.createElement("button");
-    like.textContent = "❤️ Like 0";
-
-    let likes = 0;
-
-    like.onclick = () => {
-      likes++;
-      like.textContent = "❤️ Like " + likes;
-    };
-
-    const comment = document.createElement("input");
-    comment.placeholder = "Write a comment...";
-
-    const commentBtn = document.createElement("button");
-    commentBtn.textContent = "Comment";
-
-    const comments = document.createElement("div");
-
-    commentBtn.onclick = () => {
-      if (!comment.value.trim()) return;
-
-      const p = document.createElement("p");
-      p.textContent = comment.value;
-      comments.appendChild(p);
-      comment.value = "";
-    };
-
-    post.append(name, text, media, like,
-                comment, commentBtn, comments);
-
-    feed.prepend(post);
-  }
-
-  document.getElementById("mediaCaption").value = "";
-  document.getElementById("mediaInput").value = "";
-
-  alert("Your media has been published!");
-};
 </script>
 
 </body>
